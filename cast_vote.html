@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Vote</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Cast Your Vote</h1>
+            <form id="castVoteForm">
+                <div class="form-group">
+                    <label for="candidate">Select Candidate:</label>
+                    <select id="candidate" name="candidate" required>
+                        <!-- Candidates will be populated here -->
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-voter">Vote</button>
+            </form>
+            <div id="vote-message" class="success-message"></div>
+            <p id="error-message" class="error"></p>
+            <button class="btn btn-back" onclick="location.href='/'">Back to Home</button>
+        </div>
+    </div>
+    <div id="voting-status-message"></div>  <script>
+        fetch('/get_voting_status') // New route to get the voting status
+            .then(response => response.json())
+            .then(data => {
+                const statusMessage = document.getElementById('voting-status-message');
+                if (data.status !== 'started') {
+                    statusMessage.textContent = "Voting is not currently active. Please wait for the admin to start the voting process.";
+                    // Optionally disable the form:
+                    document.getElementById('castVoteForm').style.display = 'none'; // Hide the form
+                }
+            });
+    
+        // ... (rest of your JavaScript code)
+    </script>
+    <script src="{{ url_for('static', filename='cast_vote.js') }}"></script>
+</body>
+</html>

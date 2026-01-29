@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Vote Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .dashboard-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dashboard-card h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            color: #333;
+            animation: textPop 0.5s ease-in-out;
+        }
+
+        .dashboard-card p {
+            font-size: 18px;
+            color: #555;
+            margin: 10px 0;
+        }
+
+        .dashboard-card .highlight {
+            font-weight: bold;
+            color: #6a11cb;
+        }
+
+        .btn-back {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="dashboard-card">
+            <h1>Vote Verification Dashboard</h1>
+            
+            <p><span class="highlight">Time of Voting:</span> {{ vote_time }}</p>
+            <p><span class="highlight">Candidate Name:</span> {{ candidate_name }}</p>
+            <p><span class="highlight">Current Vote Count:</span> {{ candidate_votes }}</p>
+
+            <button class="btn btn-back" onclick="location.href='/voter_menu'">Back to Voter Menu</button>
+        </div>
+    </div>
+</body>
+</html>

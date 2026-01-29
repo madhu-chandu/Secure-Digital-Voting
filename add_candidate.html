@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Candidate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Add Candidate</h1>
+            <form id="addCandidateForm">
+                <div class="form-group">
+                    <label for="candidateName">Candidate Name:</label>
+                    <input type="text" id="candidateName" name="candidateName" placeholder="Enter candidate name" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Candidate Location:</label>
+                    <input type="text" id="location" name="location" placeholder="Enter location" required>
+                </div>
+                <button type="submit" class="btn btn-admin">Add Candidate</button>
+            </form>
+            <p id="status-message"></p>
+            <button class="btn btn-back" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('addCandidateForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const candidateName = document.getElementById('candidateName').value;
+            const location = document.getElementById('location').value;
+        
+            fetch('/add_candidate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ candidateName, location }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status-message').textContent = data.message;
+                
+                // Clear form fields
+                document.getElementById('candidateName').value = '';
+                document.getElementById('location').value = '';
+                
+                // Optional: Auto-focus on first input for quick next entry
+                document.getElementById('candidateName').focus();
+            })
+            .catch(error => {
+                document.getElementById('status-message').textContent = 'An error occurred';
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>

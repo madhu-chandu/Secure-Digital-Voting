@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Admin Menu</h1>
+            <div class="menu">
+                <button class="btn btn-admin" onclick="location.href='/start_voting_page'">Start Polling</button>
+                <button class="btn btn-admin" onclick="location.href='/stop_voting_page'">Stop Polling</button>
+                <button class="btn btn-admin" onclick="location.href='/reset_voting_page'">Reset Polling</button>
+                <button class="btn btn-admin" onclick="location.href='/add_voter_page'">Add Voter</button>
+                <button class="btn btn-admin" onclick="location.href='/add_candidate_page'">Add Candidate</button>
+                <button class="btn btn-admin" onclick="location.href='/admin_view_results'">View Results</button>
+                <button class="btn btn-admin" onclick="location.href='/admin_dashboard'">Admin Dashboard</button>
+                <button class="btn btn-admin" onclick="location.href='/announce_winner_page'">Winners</button>
+                <button class="btn btn-admin" onclick="location.href='/view_merkle_tree_page'">View Merkle Tree</button>
+                <button class="btn btn-back" onclick="location.href='/'">Exit</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

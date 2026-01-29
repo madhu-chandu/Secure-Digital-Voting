@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Polling</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Start Polling</h1>
+            <p>Are you sure you want to start the voting process?</p>
+            <button class="btn btn-admin" id="startVotingBtn">Start Polling</button>
+            <p id="status-message"></p>
+            <button class="btn btn-back" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('startVotingBtn').addEventListener('click', function() {
+            fetch('/start_voting', {
+                method: 'POST',
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status-message').textContent = data.message;
+            })
+            .catch(error => {
+                document.getElementById('status-message').textContent = 'An error occurred';
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>

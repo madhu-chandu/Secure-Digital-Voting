@@ -1,0 +1,356 @@
+/* General Styles */
+/* Default: Apply the logo as a background for all pages */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #111212;
+    overflow-x: hidden;
+    position: relative;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Dark blue gradient for a premium look */
+}
+
+/* Background Logo (Covers the entire page) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url("bg.jpeg") no-repeat center center;
+    background-size: 100% 100%; /* Ensures it stretches to fit the screen */
+    background-attachment: fixed; /* Keeps the image fixed while scrolling */
+    opacity: 0.12;
+    filter: blur(2px);
+    z-index: -1;
+}
+
+
+/* Centered Logo and Emblem Container */
+.logo-container {
+    display: flex;
+    justify-content: space-between; /* One logo on left, one on right */
+    align-items: center;
+    width: 100%;
+    position: absolute;
+    top: 10px; /* Adjust vertical positioning */
+    left: 0;
+    right: 0;
+    padding: 0 30px; /* Increase padding to prevent cut-off */
+    box-sizing: border-box; /* Ensures padding doesn't cause overflow */
+    z-index: 20;
+}
+
+
+.logo {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+
+.emblem {
+    width: 80px;  /* Slightly smaller than logo */
+    height: 80px;
+    filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease;
+    margin-top: -35px;  /* Adjust vertical alignment */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .logo-container {
+        padding-top: 10px;
+        gap: 10px;
+    }
+    
+    .logo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .emblem {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-container {
+        padding-top: 10px;
+        gap: 10px;
+    }
+    
+    .logo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .emblem {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Last logo doesn't need bottom margin */
+.logo:last-child, .emblem:last-child {
+    margin-bottom: 40px; /* Space between logos and content below */
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    animation: fadeIn 0.5s ease-in-out;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    z-index: 10; /* Ensures content appears above background */
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.75);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #0e0e0d;
+    text-align: center;
+    animation: textPop 0.5s ease-in-out;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #09090a;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #38393a;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #271f02;
+    box-shadow: 0 0 8px rgba(45, 44, 42, 0.6);
+    outline: none;
+}
+/* Button Styles */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button.primary {
+    background: #3b3b3a;
+    color: black;
+}
+
+button.primary:hover {
+    background: #565655;
+    transform: translateY(-2px);
+}
+
+button.secondary {
+    background: #3a3a3a;
+    color: rgb(23, 22, 22);
+}
+
+button.secondary:hover {
+    background: #1f6693;
+    transform: translateY(-2px);
+}
+
+button.back {
+    background: #777;
+    color: white;
+}
+
+button.back:hover {
+    background: #555;
+    transform: translateY(-2px);
+}
+button:active {
+    transform: translateY(0);
+}
+
+/* Error and Success Messages */
+.error {
+    color: #ff4d4d;
+    margin-top: 10px;
+    animation: shake 0.5s ease-in-out;
+}
+
+.success-message {
+    color: #040504;
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #535353;
+    background-color: #3c3c3c;
+    border-radius: 5px;
+    display: none;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.vote-details {
+    background-color: #2cca83;
+    border: 1px solid #123d23;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.verification-note {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #464645;
+    border-left: 4px solid #0c0c0b;
+    font-style: italic;
+}
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes textPop {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    input, select, button {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    input, select, button {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+/* Admin Dashboard specific styles */
+body.voter-page {
+    padding-top: 140px; /* Push content down for voter pages */
+}
+
+@media (max-width: 768px) {
+    .logo, .emblem {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo, .emblem {
+        width: 70px;
+        height: 70px;
+    }
+}

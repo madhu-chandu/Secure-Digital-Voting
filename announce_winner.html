@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announce Winner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            color: white;
+            padding: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            height: 80px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.3);
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: #f7b733;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fc4a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+
+    <div class="card">
+        <h1>Announce Winners</h1>
+        <ul id="winner-list"></ul>
+        <button class="btn" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const confetti = new JSConfetti();
+    const winnerList = document.getElementById('winner-list');
+
+    fetch('/announce_winner')
+        .then(response => response.json())  // Parse JSON response
+        .then(data => {
+            winnerList.innerHTML = ''; 
+
+            if (data.results && Object.keys(data.results).length > 0) {
+                for (const [place, winner] of Object.entries(data.results)) {
+                    const li = document.createElement('li');
+                    li.textContent = `🏆 ${place}: ${winner}`;
+                    winnerList.appendChild(li);
+                }
+
+                // Trigger confetti animation
+                confetti.addConfetti({
+                    emojis: ['🎉', '🎊', '🎈', '🏆', '🌟'],
+                    duration: 3000,
+                    speed: 40,
+                });
+            } else {
+                winnerList.innerHTML = '<li>No votes cast.</li>';
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching winner:', error);
+            winnerList.innerHTML = `<li style="color: red;">Error: ${error.message}</li>`;
+        });
+});
+
+    </script>
+</body>
+</html>

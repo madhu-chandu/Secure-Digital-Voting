@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Digital Voting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        /* styles.css (You can keep your existing styles) */
+        body { /* ... your existing body styles ... */ }
+        .container { /* ... your existing container styles ... */ }
+        .card { /* ... your existing card styles ... */ }
+        h1 { /* ... your existing h1 styles ... */ }
+        .form-group { /* ... your existing form-group styles ... */ }
+        label { /* ... your existing label styles ... */ }
+        input, select, button { /* ... your existing input, select, button styles ... */ }
+        button { /* ... your existing button styles ... */ }
+        .btn-admin { /* ... your existing btn-admin styles ... */ }
+        .btn-voter { /* ... your existing btn-voter styles ... */ }
+        .btn-back { /* ... your existing btn-back styles ... */ }
+        .error { /* ... your existing error styles ... */ }
+        @keyframes fadeIn { /* ... your existing fadeIn animation ... */ }
+        .success-message { /* ... your existing success-message styles ... */ }
+        #castVoteForm { /* ... your existing #castVoteForm styles ... */ }
+
+        /* New styles for header and logo */
+        .header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc); /* Match the background */
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .logo {
+            max-height: 60px; /* Adjust as needed */
+            margin-right: 20px;
+        }
+        .header h1{
+            color: white;
+            margin: 0;
+            font-size: 1.5em;
+        }
+        .btn {
+            margin: 5px; /* Consistent button spacing */
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .container {
+            flex: 1; /* Allow container to expand and fill available space */
+            padding: 20px; /* Add padding to the main content area */
+            display: flex;
+            justify-content: center; /* Center the card horizontally */
+            align-items: center; /* Center the card vertically */
+            min-height: calc(100vh - 80px); /* Adjust for header height */
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="App Logo" class="logo">
+        <h1>Secure Digital Voting</h1>
+    </div>
+    <div class="container">
+        <div class="card">
+            {% block content %} {% endblock %}
+        </div>
+    </div>
+</body>
+</html>

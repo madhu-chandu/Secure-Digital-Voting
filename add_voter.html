@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Voter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Add Voter</h1>
+            <form id="addVoterForm">
+                <div class="form-group">
+                    <label for="voterId">Voter ID:</label>
+                    <input type="text" id="voterId" name="voterId" placeholder="Enter voter Id" required>
+                </div>
+                <div class="form-group">
+                    <label for="name">Voter Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Voter Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter email id as xyz@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="location">Voter Location:</label>
+                    <input type="text" id="location" name="location" placeholder="Enter location" required>
+                </div>
+                <button type="submit" class="btn btn-admin">Add Voter</button>
+            </form>
+            <p id="status-message"></p>
+            <button class="btn btn-back" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('addVoterForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const voterId = document.getElementById('voterId').value;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const location = document.getElementById('location').value;
+        
+            fetch('/add_voter', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ voterId, name, email, location }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('status-message').textContent = data.message;
+                
+                // Clear form fields
+                document.getElementById('voterId').value = '';
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('location').value = '';
+                
+                // Optional: Auto-focus on first input for quick next entry
+                document.getElementById('voterId').focus();
+            })
+            .catch(error => {
+                document.getElementById('status-message').textContent = 'An error occurred';
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>

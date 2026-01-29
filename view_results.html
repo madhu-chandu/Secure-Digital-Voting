@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .results-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .result-bar {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            height: 50px;
+            transition: opacity 0.3s ease;
+        }
+
+        .bar-fill {
+            background: linear-gradient(45deg, #2193b0, #6dd5ed);
+            height: 100%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .bar-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 5;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-container {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #2193b0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #6dd5ed;
+            box-shadow: 0 0 5px rgba(33, 147, 176, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-style: italic;
+            display: none;
+        }
+
+        .candidate-name {
+            font-size: 16px;
+        }
+
+        .vote-count {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin: 30px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: black;
+            font-size: 1.2em;
+            backdrop-filter: blur(5px);
+            font-weight: bold;
+        }
+        @keyframes burst {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.4);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .winner-announcement {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .celebration {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .emoji {
+            font-size: 2em;
+            display: inline-block;
+            opacity: 0;
+            transform: scale(0);
+            animation: burst 0.5s ease forwards, float 2s ease-in-out infinite;
+        }
+
+        .emoji:nth-child(1) { animation-delay: 0.2s, 0.7s; }
+        .emoji:nth-child(2) { animation-delay: 0.4s, 0.9s; }
+        .emoji:nth-child(3) { animation-delay: 0.6s, 1.1s; }
+
+        .winner-text {
+            font-size: 1.5em;
+            margin: 15px 0;
+            color: #2193b0;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: burst 0.8s ease forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.2em;
+            color: gold;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        /* Add 10 sparkles with random positions */
+        .sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0.1s; }
+        .sparkle:nth-child(2) { top: 20%; right: 20%; animation-delay: 0.3s; }
+        .sparkle:nth-child(3) { bottom: 15%; left: 30%; animation-delay: 0.5s; }
+        .sparkle:nth-child(4) { top: 40%; right: 15%; animation-delay: 0.7s; }
+        .sparkle:nth-child(5) { bottom: 30%; right: 25%; animation-delay: 0.9s; }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Election Results</h1>
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input"
+                    placeholder="Search by candidate name or location..."
+                >
+            </div>
+            <div id="results-chart"></div>
+            <div id="no-results" class="no-results">
+                No candidates found matching your search.
+            </div>
+            <div id="total-votes" class="total-votes"></div>
+       
+
+
+            {% if is_admin %}
+                <button class="btn btn-back" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+            {% else %}
+                <button class="btn btn-back" onclick="location.href='/voter_menu'">Back to Voter Menu</button>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        let currentResults = [];
+
+        function updateResults() {
+            fetch('/get_results')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.results || !Array.isArray(data.results)) {
+                        throw new Error('Invalid data format');
+                    }
+
+                    currentResults = data.results;
+                    const totalVotes = data.results.reduce((sum, result) => sum + result.votes, 0);
+                    
+                    // Update total votes display
+                    document.getElementById('total-votes').textContent = 
+                        `Total Votes Cast: ${totalVotes}`;
+
+                    // Apply current search filter when updating results
+                    const searchInput = document.getElementById('search-input');
+                    displayResults(searchInput.value);
+                })
+                .catch(error => {
+                    console.error('Error updating results:', error);
+                });
+        }
+
+        function displayResults(searchTerm = '') {
+            const resultsChart = document.getElementById('results-chart');
+            const noResultsDiv = document.getElementById('no-results');
+            const totalVotes = currentResults.reduce((sum, result) => sum + result.votes, 0);
+            
+            searchTerm = searchTerm.toLowerCase().trim();
+            
+            // Filter results based on search term
+            const filteredResults = currentResults.filter(result => 
+                result.name.toLowerCase().includes(searchTerm) ||
+                result.location.toLowerCase().includes(searchTerm)
+            );
+
+            // Clear and rebuild results chart
+            resultsChart.innerHTML = '';
+            
+            if (filteredResults.length === 0) {
+                noResultsDiv.style.display = 'block';
+                resultsChart.style.display = 'none';
+            } else {
+                noResultsDiv.style.display = 'none';
+                resultsChart.style.display = 'block';
+
+                filteredResults.forEach(result => {
+                    const percentage = (result.votes / totalVotes) * 100 || 0;
+                    
+                    const resultBar = document.createElement('div');
+                    resultBar.className = 'result-bar';
+                    
+                    const barFill = document.createElement('div');
+                    barFill.className = 'bar-fill';
+                    barFill.style.width = `${percentage}%`;
+                    
+                    const barContent = document.createElement('div');
+                    barContent.className = 'bar-content';
+                    barContent.innerHTML = `
+                        <span class="candidate-name">${result.name} (${result.location})</span>
+                        <span class="vote-count">${result.votes} votes (${percentage.toFixed(1)}%)</span>
+                    `;
+                    
+                    barFill.appendChild(barContent);
+                    resultBar.appendChild(barFill);
+                    resultsChart.appendChild(resultBar);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            
+            // Add debounce to search
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    displayResults(e.target.value);
+                }, 300); // Wait 300ms after user stops typing
+            });
+
+            // Initial load
+            updateResults();
+            
+            // Refresh every 3 seconds
+            setInterval(updateResults, 3000);
+            animateWinnerAnnouncement();
+            
+            // Periodically refresh animations
+            setInterval(animateWinnerAnnouncement, 10000);
+        });
+        function animateWinnerAnnouncement() {
+            const winnerAnnouncement = document.getElementById('winner-announcement');
+            if (!winnerAnnouncement) return;
+
+            // Reset animations
+            const emojis = winnerAnnouncement.querySelectorAll('.emoji');
+            emojis.forEach(emoji => {
+                emoji.style.animation = 'none';
+                emoji.offsetHeight; // Trigger reflow
+                emoji.style.animation = null;
+            });
+
+            // Add new sparkles dynamically
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '✨';
+                sparkle.style.left = Math.random() * 90 + '%';
+                sparkle.style.top = Math.random() * 90 + '%';
+                sparkle.style.animationDelay = Math.random() + 's';
+                winnerAnnouncement.appendChild(sparkle);
+            }
+        }
+    </script>
+</body>
+</html>

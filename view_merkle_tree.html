@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Merkle Tree</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .merkle-container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tree-visualization {
+            overflow-x: auto;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: nowrap;
+        }
+
+        .tree-node {
+            padding: 10px;
+            margin: 0 10px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8em;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tree-node:hover {
+            overflow: visible;
+            white-space: normal;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .tree-connection {
+            position: relative;
+            height: 20px;
+        }
+
+        .tree-connection::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 100%;
+            width: 2px;
+            background-color: #3498db;
+        }
+
+        .download-section {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .download-link:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="merkle-container">
+        <h1>Merkle Tree Visualization</h1>
+        
+        <div id="treeVisualization" class="tree-visualization"></div>
+        
+        <div class="download-section">
+            <p>Download complete Merkle tree structure:</p>
+            <a id="downloadLink" class="download-link" href="#" target="_blank">Download Tree File</a>
+        </div>
+        
+        <button class="btn btn-back" onclick="location.href='/admin_menu'">Back to Admin Menu</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/get_merkle_tree')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                        return;
+                    }
+                    
+                    const treeDiv = document.getElementById('treeVisualization');
+                    const levels = data.levels.reverse(); // Reverse to show root at top
+                    
+                    // Create and display each level
+                    levels.forEach((level, levelIndex) => {
+                        const levelDiv = document.createElement('div');
+                        levelDiv.className = 'tree-level';
+                        
+                        level.forEach((hash, nodeIndex) => {
+                            const nodeDiv = document.createElement('div');
+                            nodeDiv.className = 'tree-node';
+                            nodeDiv.title = hash;
+                            nodeDiv.textContent = hash.substring(0, 8) + '...';
+                            levelDiv.appendChild(nodeDiv);
+                        });
+                        
+                        treeDiv.appendChild(levelDiv);
+                        
+                        // Add connections if not the last level
+                        if (levelIndex < levels.length - 1) {
+                            const connectionDiv = document.createElement('div');
+                            connectionDiv.className = 'tree-connection';
+                            treeDiv.appendChild(connectionDiv);
+                        }
+                    });
+                    
+                    // Update download link
+                    const downloadLink = document.getElementById('downloadLink');
+                    downloadLink.href = `/static/${data.filename}`;
+                    downloadLink.download = data.filename;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error fetching Merkle tree data');
+                });
+        });
+    </script>
+</body>
+</html>

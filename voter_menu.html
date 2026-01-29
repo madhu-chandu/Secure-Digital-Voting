@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='emblem.png') }}" alt="Emblem" class="emblem">
+        <img src="{{ url_for('static', filename='SDV_LOGO.jpg') }}" alt="Logo" class="logo">
+    </div>
+    <div class="container">
+        <div class="card">
+            <h1>Voter Menu</h1>
+            <div class="button-group">
+                <button onclick="location.href='/cast_vote_page'" class="btn btn-voter primary">Cast Vote</button>
+                <button onclick="location.href='/voter_view_results'" class="btn btn-voter secondary">View Results</button>
+                <button onclick="location.href='/verify_vote_page'" class="btn btn-voter secondary">Verify Your Vote</button>
+                <button onclick="location.href='/logout'" class="btn btn-voter back">Logout</button>
+            </div>            
+        </div>
+    </div>
+</body>
+</html>

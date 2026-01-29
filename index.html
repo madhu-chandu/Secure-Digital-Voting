@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Welcome to the Voting System</h1>
+            <p>Please select your role:</p>
+            <div class="button-group">
+                <button class="btn btn-admin" onclick="location.href='/admin_login'">Admin</button>
+                <button class="btn btn-voter" onclick="location.href='/voter_login'">Voter</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
